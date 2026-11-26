@@ -704,7 +704,8 @@ function escapeHtml(text) {
 function pollFromServer(data) {
     return {
         kind: data.kind || 'choice', title: data.title, options: data.options || [],
-        criteria: data.criteria || [], texts: data.texts || [],
+        criteria: data.criteria || [], texts: data.texts || [], questions: data.questions || [],
+        my_answers: { ...(data.my_answers || {}) },
         state: data.state, my_vote: data.my_vote, results: data.results,
         my_scores: { ...(data.my_scores || {}) }, my_notes: { ...(data.my_notes || {}) }
     };
@@ -788,12 +789,54 @@ function nudgeStatus() {
     vibrate([10, 40, 10]);
 }
 
+// ----- Umfrage: je Frage eine Antwort -----
+function surveyDone() {
+    return Object.keys(poll.my_answers).length;
+}
+
+function renderSurveyStatus() {
+    const status = document.getElementById('poll-status');
+    const done = surveyDone();
+    const required = poll.questions.length;
+    status.classList.toggle('saved', poll.state === 'open' && done >= required);
+    if (poll.state === 'lobby') {
+        status.textContent = 'Gleich geht’s los – sobald der Host startet, kannst du hier antworten.';
+    } else if (done >= required) {
+        status.textContent = 'Alles beantwortet und gespeichert. Bis zum Ende kannst du noch ändern.';
+    } else {
+        status.textContent = `${done} von ${required} beantwortet – gespeichert wird sofort.`;
+    }
+}
+
+function renderSurvey() {
+    const box = document.getElementById('poll-survey');
+    box.classList.toggle('locked', poll.state !== 'open');
+    box.innerHTML = poll.questions.map((q, k) => `
+        <section class="rate-entry survey-entry">
+            <h3 class="rate-head"><span class="num">${k + 1}</span><span>${escapeHtml(q.question)}</span></h3>
+            <div class="survey-answers" role="radiogroup">
+                ${q.answers.map((a, i) => {
+                    const on = poll.my_answers[k] === i;
+                    return `<button type="button" class="survey-answer${on ? ' selected' : ''}" role="radio" aria-checked="${on}"
+                        data-question="${k}" data-answer="${i}"><span class="emoji">${escapeHtml(a.emoji)}</span><span class="txt">${escapeHtml(a.text)}</span></button>`;
+                }).join('')}
+            </div>
+        </section>`).join('');
+    renderSurveyStatus();
+}
+
 function renderPoll() {
     document.getElementById('poll-title').textContent = poll.title;
     const rating = poll.kind === 'rating';
-    document.getElementById('poll-options').hidden = rating;
+    const survey = poll.kind === 'survey';
+    document.getElementById('poll-options').hidden = rating || survey;
     document.getElementById('poll-rating').hidden = !rating;
-    document.querySelector('#poll-screen .poll-head .chip').lastChild.textContent = rating ? 'Bewertung' : 'Abstimmung';
+    document.getElementById('poll-survey').hidden = !survey;
+    document.querySelector('#poll-screen .poll-head .chip').lastChild.textContent = rating ? 'Bewertung' : survey ? 'Umfrage' : 'Abstimmung';
+    if (survey) {
+        renderSurvey();
+        return;
+    }
     if (rating) {
         renderRating();
         return;
@@ -851,7 +894,40 @@ function renderRatingResult() {
     showScreen('pollResult');
 }
 
+function renderSurveyResult() {
+    const r = poll.results;
+    const kicker = document.getElementById('poll-result-kicker');
+    const winnerEl = document.getElementById('poll-winner');
+    const detailEl = document.getElementById('poll-winner-detail');
+    const votesEl = document.getElementById('poll-winner-votes');
+    const first = r.questions[0];
+    const q0 = poll.questions[0];
+    if (r.total_votes === 0 || !first || !first.winners.length) {
+        kicker.textContent = 'Umfrage beendet';
+        winnerEl.textContent = 'Keine Antworten';
+        detailEl.textContent = '';
+        votesEl.textContent = '';
+    } else {
+        kicker.textContent = 'Die meisten im Team sind';
+        winnerEl.textContent = first.winners.map(i => `${q0.answers[i].emoji} ${q0.answers[i].text.split(' – ')[0]}`.trim()).join(' & ');
+        detailEl.textContent = first.winners.length === 1 ? (q0.answers[first.winners[0]].text.split(' – ')[1] || '') : '';
+        votesEl.textContent = `${first.counts[first.winners[0]]} von ${first.total}`;
+    }
+    const mine = poll.my_answers[0];
+    document.getElementById('poll-mine').textContent = surveyDone() === 0
+        ? 'Du hast nicht mitgemacht.'
+        : mine !== undefined && q0
+            ? `Du: ${q0.answers[mine].emoji} ${q0.answers[mine].text.split(' – ')[0]}. Alle Antworten siehst du auf der Leinwand.`
+            : 'Danke fürs Mitmachen! Alle Antworten siehst du auf der Leinwand.';
+    releaseScreen();
+    showScreen('pollResult');
+}
+
 function renderPollResult() {
+    if (poll.kind === 'survey') {
+        renderSurveyResult();
+        return;
+    }
     if (poll.kind === 'rating') {
         renderRatingResult();
         return;
@@ -944,6 +1020,32 @@ socket.on('note_saved', (data) => {
     if (!poll || poll.kind !== 'rating') return;
     const key = `${data.entry === null ? '-' : data.entry}:${data.text}`;
     if (data.value) poll.my_notes[key] = data.value; else delete poll.my_notes[key];
+});
+
+socket.on('answer_saved', (data) => {
+    if (!poll || poll.kind !== 'survey') return;
+    poll.my_answers[data.question] = data.answer;
+    renderSurveyStatus();
+});
+
+document.getElementById('poll-survey').addEventListener('click', (e) => {
+    const btn = e.target.closest('.survey-answer');
+    if (!btn || !poll) return;
+    soundManager.init();
+    if (poll.state !== 'open') { nudgeStatus(); return; }
+    const question = parseInt(btn.dataset.question, 10);
+    const answer = parseInt(btn.dataset.answer, 10);
+    if (poll.my_answers[question] === answer) return;
+    // Sofort markieren, der Server bestätigt mit answer_saved
+    btn.parentElement.querySelectorAll('.survey-answer').forEach(b => {
+        b.classList.toggle('selected', b === btn);
+        b.setAttribute('aria-checked', b === btn);
+    });
+    poll.my_answers[question] = answer;
+    renderSurveyStatus();
+    socket.emit('cast_answer', { code: gameCode, question, answer });
+    soundManager.playPopSound().catch(() => {});
+    vibrate(15);
 });
 
 const ratingBox = document.getElementById('poll-rating');

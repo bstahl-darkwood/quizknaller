@@ -54,11 +54,12 @@
                        placeholder="z. B. Das schönste Lebkuchenhaus" autocomplete="off">
 
                 <div id="criteria-section" class="criteria-section" hidden>
-                    <span class="setup-label">Kriterien mit je 1–4 Punkten <b id="criteria-count">0</b></span>
+                    <span class="setup-label"><span id="criteria-label">Kriterien mit je 1–4 Punkten</span> <b id="criteria-count">0</b></span>
                     <p class="setup-hint" id="scale-hint"></p>
                     <ol id="criteria-preview" class="criteria-preview"></ol>
                 </div>
 
+                <div id="options-section" class="options-section">
                 <div class="setup-row-head">
                     <span class="setup-label"><span id="options-label">Zur Wahl stehen</span> <b id="option-count">0</b></span>
                     <span class="setup-quick">
@@ -69,6 +70,7 @@
                 <p class="setup-hint" id="options-hint">Name ist Pflicht, die Zeile darunter optional – z. B. wer gebaut hat.</p>
                 <ol id="option-list" class="option-list"></ol>
                 <button id="add-option" type="button" class="add-option"><i data-icon="plus"></i>Option hinzufügen</button>
+                </div>
 
                 <div id="setup-error" class="setup-error" role="alert"></div>
                 <div class="setup-actions">
@@ -154,7 +156,7 @@
                 <h1 class="final-title" id="result-title"></h1>
             </div>
             <div class="winner-row" id="winner-row"></div>
-            <div class="ranking-card">
+            <div class="ranking-card" id="ranking-card">
                 <div class="card-title"><span id="ranking-title">Alle Stimmen</span> <small id="total-votes"></small></div>
                 <span class="lime-line"></span>
                 <ol class="ranking" id="ranking"></ol>

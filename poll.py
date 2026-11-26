@@ -6,6 +6,8 @@ Zwei Arten:
   - "rating": jede Person bewertet jeden Eintrag (z. B. Gruppe 1–4) in mehreren Kriterien mit
     1–4 Punkten, dazu optional Freitext-Fragen (je Eintrag oder einmal insgesamt). Ohne Einträge
     wird eine einzige Sache bewertet (z. B. das Frühstück).
+  - "survey": Umfrage mit mehreren Fragen (z. B. „Welcher Weihnachtstyp bist du?“), jede Person
+    wählt je Frage eine Antwort. Ergebnis = Verteilung je Frage, ohne Namen.
 
 Ablauf wie beim Quiz: Host legt Titel + Optionen fest, zeigt QR-Code, Leute melden sich mit
 Namen an, Host öffnet die Abstimmung, jede Person hat eine Stimme (bis zum Ende änderbar),
@@ -38,15 +40,22 @@ MAX_SCALE_LABEL = 60
 MAX_ICON = 24
 MAX_NOTE = 300
 SCALE_MAX = 4
+MAX_QUESTIONS = 20
+MAX_ANSWERS = 10
+MAX_QUESTION = 160
+MAX_ANSWER = 100
+MAX_EMOJI = 16
 
 # code -> Zustand. Wähler sind nach ihrem geheimen Token sortiert (überlebt Socket-Wechsel).
 # {
 #   "host_token", "host_sid", "kind": "choice" | "rating", "title", "options": [{"name", "detail"}],
 #   "criteria": [{"icon", "name", "question", "low", "high"}],   # nur "rating"
 #   "texts": [{"question", "per_entry": bool}],                    # nur "rating"
+#   "questions": [{"question", "answers": [{"emoji", "text"}]}],   # nur "survey"
 #   "state": "lobby" | "open" | "closed",
 #   "voters": {token: {"name", "sid", "vote": int | None, "connected": bool,
-#                      "scores": {"e:c": 1..4}, "notes": {"e:t" | "-:t": str}}},
+#                      "scores": {"e:c": 1..4}, "notes": {"e:t" | "-:t": str},
+#                      "answers": {"q": Index der Antwort}}},
 #   "created": float,
 # }
 polls: dict[str, dict] = {}
@@ -99,16 +108,53 @@ def _validate_texts(data) -> list[dict] | str:
     return texts
 
 
+def _validate_questions(data) -> list[dict] | str:
+    raw = data.get("questions")
+    if not isinstance(raw, list):
+        return "Ungültige Fragen"
+    questions = []
+    for item in raw[:MAX_QUESTIONS + 1]:
+        if not isinstance(item, dict) or not isinstance(item.get("answers"), list):
+            return "Ungültige Fragen"
+        question = _clean(item.get("question"), MAX_QUESTION)
+        if not question:
+            continue
+        answers = []
+        for a in item["answers"][:MAX_ANSWERS + 1]:
+            if not isinstance(a, dict):
+                return "Ungültige Antworten"
+            text = _clean(a.get("text"), MAX_ANSWER)
+            if text:
+                answers.append({"emoji": _clean(a.get("emoji"), MAX_EMOJI), "text": text})
+        if len(answers) < 2:
+            return f"„{question}“ braucht mindestens zwei Antworten"
+        if len(answers) > MAX_ANSWERS:
+            return f"Höchstens {MAX_ANSWERS} Antworten je Frage"
+        questions.append({"question": question, "answers": answers})
+    if not questions:
+        return "Es braucht mindestens eine Frage"
+    if len(questions) > MAX_QUESTIONS:
+        return f"Höchstens {MAX_QUESTIONS} Fragen"
+    return questions
+
+
 def validate_options(data) -> dict | str:
-    """Gibt die Felder der Abstimmung zurück (kind, title, options, criteria, texts) oder eine Fehlermeldung."""
+    """Gibt die Felder der Abstimmung zurück (kind, title, options, criteria, texts, questions)
+    oder eine Fehlermeldung."""
     if not isinstance(data, dict):
         return "Ungültige Abstimmung"
     kind = data.get("kind") or "choice"
-    if kind not in ("choice", "rating"):
+    if kind not in ("choice", "rating", "survey"):
         return "Ungültige Art der Abstimmung"
     title = _clean(data.get("title"), MAX_POLL_TITLE)
     if not title:
         return "Bitte gib der Abstimmung einen Titel"
+    if kind == "survey":
+        questions = _validate_questions(data)
+        if isinstance(questions, str):
+            return questions
+        return {"kind": kind, "title": title, "options": [], "criteria": [], "texts": [],
+                "questions": questions}
     raw = data.get("options")
     if not isinstance(raw, list):
         return "Ungültige Optionen"
@@ -129,14 +175,15 @@ def validate_options(data) -> dict | str:
     if kind == "choice":
         if len(options) < 2:
             return "Es braucht mindestens zwei Optionen"
-        return {"kind": kind, "title": title, "options": options, "criteria": [], "texts": []}
+        return {"kind": kind, "title": title, "options": options, "criteria": [], "texts": [], "questions": []}
     criteria = _validate_criteria(data)
     if isinstance(criteria, str):
         return criteria
     texts = _validate_texts(data)
     if isinstance(texts, str):
         return texts
-    return {"kind": kind, "title": title, "options": options, "criteria": criteria, "texts": texts}
+    return {"kind": kind, "title": title, "options": options, "criteria": criteria, "texts": texts,
+            "questions": []}
 
 
 def kind_of(poll: dict) -> str:
@@ -153,13 +200,18 @@ def required_scores(poll: dict) -> int:
 
 
 def has_voted(poll: dict, voter: dict) -> bool:
-    """Abstimmung: Stimme abgegeben. Bewertung: alle Kriterien für alle Einträge vergeben."""
+    """Abstimmung: Stimme abgegeben. Bewertung: alle Kriterien für alle Einträge vergeben.
+    Umfrage: alle Fragen beantwortet."""
+    if kind_of(poll) == "survey":
+        return len(voter.get("answers") or {}) >= len(poll.get("questions") or []) > 0
     if kind_of(poll) == "rating":
         return len(voter.get("scores") or {}) >= required_scores(poll) > 0
     return voter["vote"] is not None
 
 
 def has_started(poll: dict, voter: dict) -> bool:
+    if kind_of(poll) == "survey":
+        return bool(voter.get("answers"))
     if kind_of(poll) == "rating":
         return bool(voter.get("scores")) or any((voter.get("notes") or {}).values())
     return voter["vote"] is not None
@@ -173,10 +225,13 @@ def definition(poll: dict) -> dict:
         "options": poll["options"],
         "criteria": poll.get("criteria") or [],
         "texts": poll.get("texts") or [],
+        "questions": poll.get("questions") or [],
     }
 
 
 def results(poll: dict) -> dict:
+    if kind_of(poll) == "survey":
+        return survey_results(poll)
     if kind_of(poll) == "rating":
         return rating_results(poll)
     return choice_results(poll)
@@ -221,6 +276,23 @@ def rating_results(poll: dict) -> dict:
     total_votes = sum(1 for v in voters if v.get("scores"))
     return {"kind": "rating", "ranking": ranking, "winners": winners, "total_votes": total_votes,
             "max_total": SCALE_MAX * len(criteria), "answers": answers}
+
+
+def survey_results(poll: dict) -> dict:
+    """Je Frage: Stimmen je Antwort (in der Reihenfolge der Antworten) und die meistgewählte(n)."""
+    voters = list(poll["voters"].values())
+    questions = []
+    for q, question in enumerate(poll.get("questions") or []):
+        counts = [0] * len(question["answers"])
+        for voter in voters:
+            a = (voter.get("answers") or {}).get(str(q))
+            if isinstance(a, int) and 0 <= a < len(counts):
+                counts[a] += 1
+        best = max(counts) if counts else 0
+        questions.append({"counts": counts, "total": sum(counts),
+                          "winners": [i for i, c in enumerate(counts) if best > 0 and c == best]})
+    total_votes = sum(1 for v in voters if v.get("answers"))
+    return {"kind": "survey", "questions": questions, "total_votes": total_votes}
 
 
 def choice_results(poll: dict) -> dict:
@@ -271,6 +343,7 @@ def voter_view(code: str, poll: dict, voter: dict, token: str) -> dict:
         "my_vote": voter["vote"],
         "my_scores": voter.get("scores") or {},
         "my_notes": voter.get("notes") or {},
+        "my_answers": voter.get("answers") or {},
     }
     if poll["state"] == "closed":
         view["results"] = results(poll)
@@ -342,7 +415,8 @@ async def join(sid: str, code: str, name: str):
         await sio.emit("error", {"message": "Die Abstimmung ist voll"}, to=sid)
         return
     token = secrets.token_urlsafe(16)
-    voter = {"name": name, "sid": sid, "vote": None, "connected": True, "scores": {}, "notes": {}}
+    voter = {"name": name, "sid": sid, "vote": None, "connected": True, "scores": {}, "notes": {},
+             "answers": {}}
     poll["voters"][token] = voter
     await _attach(sid, code, token, voter, "poll_joined")
 
@@ -449,6 +523,7 @@ def register(server, new_code, admin_only):
             voter["vote"] = None
             voter["scores"] = {}
             voter["notes"] = {}
+            voter["answers"] = {}
         _save(code)
         await sio.emit("poll_options", definition(poll), room=f"poll:{code}")
         await _update_host(code)
@@ -578,4 +653,32 @@ def register(server, new_code, admin_only):
         _save(code)
         await sio.emit("note_saved", {"entry": entry, "text": t, "value": value}, to=sid)
         if started != has_started(poll, voter):
+            await _update_host(code)
+
+
+    @sio.event
+    async def cast_answer(sid, data):
+        """Umfrage: eine Antwort je Frage. Bis zum Ende änderbar."""
+        code = str((data or {}).get("code") or "").upper()
+        poll = polls.get(code)
+        if not poll or kind_of(poll) != "survey":
+            return
+        _, voter = _find_voter_by_sid(poll, sid)
+        if voter is None:
+            return
+        if poll["state"] != "open":
+            msg = "Die Umfrage ist schon beendet" if poll["state"] == "closed" else "Die Umfrage hat noch nicht begonnen"
+            await sio.emit("error", {"message": msg}, to=sid)
+            return
+        q = _int(data.get("question"))
+        a = _int(data.get("answer"))
+        questions = poll.get("questions") or []
+        if q is None or not 0 <= q < len(questions) or a is None or not 0 <= a < len(questions[q]["answers"]):
+            return
+        answers = voter.setdefault("answers", {})
+        before = (has_started(poll, voter), has_voted(poll, voter))
+        answers[str(q)] = a
+        _save(code)
+        await sio.emit("answer_saved", {"question": q, "answer": a}, to=sid)
+        if before != (has_started(poll, voter), has_voted(poll, voter)):
             await _update_host(code)

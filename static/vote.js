@@ -103,6 +103,91 @@ const TEMPLATES = [
             { icon: 'sparkles', name: 'Wow-Faktor', low: 'nett', high: 'das gehört eingerahmt' }
         ],
         texts: [{ question: 'Welches Bild gehört auf unsere Smart-Solutions-Weihnachtskarte 2026?', per_entry: false }]
+    },
+    {
+        id: 'weihnachtstyp', icon: 'tree', label: 'Weihnachtstyp', kind: 'survey',
+        title: 'Welcher Weihnachtstyp bist du?', entryWord: 'Frage', entries: 0,
+        scaleHint: 'Je Frage eine Antwort. Am Ende seht ihr, wie das Team tickt – ohne Namen.',
+        questions: [
+            { question: "Wenn der Weihnachtsmann dich heute ins Team aufnehmen würde, welche Rolle bekämst du?", answers: [
+                { emoji: "📋", text: "Head of Christmas Operations – irgendwer muss den Laden organisieren." },
+                { emoji: "💡", text: "Chief Christmas Innovation Officer – ich hätte da ein paar Verbesserungsvorschläge." },
+                { emoji: "🤝", text: "Elf Relations Manager – ich halte das Team zusammen." },
+                { emoji: "🛠️", text: "Senior Problem Solver – wenn's klemmt, ruft mich." },
+                { emoji: "🎉", text: "Chief Entertainment Officer – Stimmung kann ich." },
+                { emoji: "🦌", text: "Field Operations – Hauptsache draußen und unterwegs." },
+                { emoji: "☕", text: "Quality Management – ich beobachte das erst mal bei einem Heißgetränk." }
+            ] },
+            { question: "Wann beginnt für dich eigentlich Weihnachten?", answers: [
+                { emoji: "🎪", text: "Sobald der erste Weihnachtsmarkt öffnet" },
+                { emoji: "🕯️", text: "Zum 1. Advent" },
+                { emoji: "🎄", text: "Am 24. Dezember" },
+                { emoji: "🍪", text: "Sobald die ersten Plätzchen auf dem Tisch stehen" },
+                { emoji: "⏳", text: "Ich warte noch auf das Weihnachtsgefühl" }
+            ] },
+            { question: "Du hast am 23. Dezember noch kein Geschenk. Was passiert?", answers: [
+                { emoji: "😎", text: "Kein Problem, ich funktioniere unter Druck am besten." },
+                { emoji: "🎁", text: "Unmöglich. Meine Geschenke liegen seit Wochen bereit." },
+                { emoji: "📦", text: "Online bestellen und hoffen." },
+                { emoji: "🎫", text: "Gutschein. Problem gelöst." },
+                { emoji: "🙋", text: "Jemand anderes in der Familie hat bestimmt eine Idee." }
+            ] },
+            { question: "Was ist dein persönlicher Weihnachts-Luxus?", answers: [
+                { emoji: "😴", text: "Ausschlafen" },
+                { emoji: "🍷", text: "Essen und Trinken ohne auf die Uhr zu schauen" },
+                { emoji: "📵", text: "Handy weg und Ruhe" },
+                { emoji: "👨‍👩‍👧", text: "Zeit mit Familie/Freunden" },
+                { emoji: "🛋️", text: "Einfach mal nichts vorhaben" },
+                { emoji: "🌲", text: "Raus in die Natur" }
+            ] },
+            { question: "Welcher Weihnachtsgast bist du?", answers: [
+                { emoji: "👩‍🍳", text: "„Soll ich noch etwas helfen?“" },
+                { emoji: "🥂", text: "„Ich kümmere mich um die Getränke.“" },
+                { emoji: "🎶", text: "„Ich mach mal Musik an.“" },
+                { emoji: "🪑", text: "„Wo kann ich sitzen?“" },
+                { emoji: "🎁", text: "„Wann gibt's Geschenke?“" },
+                { emoji: "⏰", text: "„Wie lange bleiben wir eigentlich?“" }
+            ] },
+            { question: "Weihnachten läuft komplett anders als geplant. Deine Reaktion?", answers: [
+                { emoji: "🛑", text: "„Stopp. Wir brauchen einen neuen Plan.“" },
+                { emoji: "😌", text: "„Wird schon.“" },
+                { emoji: "🍿", text: "„Jetzt wird's wenigstens interessant.“" },
+                { emoji: "🛠️", text: "„Okay, wie lösen wir das?“" },
+                { emoji: "🍷", text: "„Erst einmal Glühwein.“" }
+            ] },
+            { question: "Wie sieht dein perfekter 26. Dezember aus?", answers: [
+                { emoji: "🛋️", text: "Sofa, Jogginghose, Reste essen" },
+                { emoji: "🚶", text: "Großer Spaziergang" },
+                { emoji: "👨‍👩‍👧", text: "Nächster Familienbesuch" },
+                { emoji: "📺", text: "Serie, Buch oder Gaming" },
+                { emoji: "🍻", text: "Freunde treffen" },
+                { emoji: "🙈", text: "Bitte einfach niemanden sehen" }
+            ] },
+            { question: "Beim Weihnachtsessen entsteht eine hitzige Diskussion. Du bist …", answers: [
+                { emoji: "🕊️", text: "der Friedensstifter" },
+                { emoji: "🔥", text: "mittendrin" },
+                { emoji: "👀", text: "stiller Beobachter" },
+                { emoji: "🎭", text: "derjenige, der versucht, die Stimmung zu retten" },
+                { emoji: "🍳", text: "plötzlich auffällig lange in der Küche" }
+            ] },
+            { question: "Du musst spontan ein Weihnachtsgeschenk für einen Kollegen auswählen. Was zählt?", answers: [
+                { emoji: "❤️", text: "Es muss persönlich sein." },
+                { emoji: "😂", text: "Es muss lustig sein." },
+                { emoji: "🔧", text: "Es muss praktisch sein." },
+                { emoji: "✨", text: "Es muss besonders sein." },
+                { emoji: "💶", text: "Hauptsache, ich bleibe im Budget." },
+                { emoji: "🙅", text: "Genau deswegen mag ich Wichteln nicht." }
+            ] },
+            { question: "Was darf an Weihnachten auf keinen Fall fehlen?", answers: [
+                { emoji: "🏮", text: "Tradition" },
+                { emoji: "👨‍👩‍👧", text: "Die richtigen Menschen" },
+                { emoji: "🍽️", text: "Gutes Essen" },
+                { emoji: "🎁", text: "Geschenke" },
+                { emoji: "🎵", text: "Weihnachtsmusik" },
+                { emoji: "🕯️", text: "Ruhe" },
+                { emoji: "❄️", text: "Schnee wäre zumindest mal schön." }
+            ] }
+        ]
     }
 ];
 
@@ -118,6 +203,8 @@ function templateById(id) {
 function isRating() {
     return template.kind === 'rating';
 }
+
+const KIND_WORD = { choice: 'Abstimmung', rating: 'Bewertung', survey: 'Umfrage' };
 
 function addOptionRow(name = '', detail = '', focus = false) {
     if (optionList.children.length >= MAX_OPTIONS) return;
@@ -141,7 +228,7 @@ function addOptionRow(name = '', detail = '', focus = false) {
 }
 
 function definitionOf(t) {
-    return { kind: t.kind, criteria: t.criteria || [], texts: t.texts || [] };
+    return { kind: t.kind, criteria: t.criteria || [], texts: t.texts || [], questions: t.questions || [] };
 }
 
 function readForm() {
@@ -149,7 +236,7 @@ function readForm() {
     return {
         ...def,
         title: $('poll-title').value.trim(),
-        options: [...optionList.querySelectorAll('.option-row')].map(li => ({
+        options: def.kind === 'survey' ? [] : [...optionList.querySelectorAll('.option-row')].map(li => ({
             name: li.querySelector('.opt-name').value.trim(),
             detail: li.querySelector('.opt-detail').value.trim()
         }))
@@ -158,15 +245,25 @@ function readForm() {
 
 function renderTemplateUi(def) {
     const rating = def.kind === 'rating';
+    const survey = def.kind === 'survey';
     const word = template.entryWord;
+    $('options-section').hidden = survey;
     $('options-label').textContent = rating ? 'Bewertet werden' : 'Zur Wahl stehen';
     $('options-hint').textContent = rating
         ? 'Leer lassen, wenn es nur eine Sache zu bewerten gibt (z. B. das Frühstück). Die Zeile darunter ist optional.'
         : 'Name ist Pflicht, die Zeile darunter optional – z. B. wer gebaut hat.';
     $('quick-fill-label').textContent = `${word === 'Haus' ? 'Häuser' : word === 'Gruppe' ? 'Gruppen' : word + 'e'} 1–n anlegen`;
-    $('criteria-section').hidden = !rating;
-    $('poll-title').placeholder = rating ? 'z. B. Jahresrückblick' : 'z. B. Das schönste Lebkuchenhaus';
-    if (rating) {
+    $('criteria-section').hidden = !rating && !survey;
+    $('poll-title').placeholder = rating ? 'z. B. Jahresrückblick' : survey ? 'z. B. Welcher Weihnachtstyp bist du?' : 'z. B. Das schönste Lebkuchenhaus';
+    $('criteria-label').textContent = survey ? 'Fragen mit je einer Antwort' : 'Kriterien mit je 1–4 Punkten';
+    if (survey) {
+        $('criteria-count').textContent = def.questions.length;
+        $('scale-hint').textContent = template.scaleHint || '';
+        $('criteria-preview').innerHTML = def.questions.map((q, i) => `
+            <li class="survey-q"><span class="q-num">${i + 1}</span>
+                <span><b>${escapeHtml(q.question)}</b>
+                <small>${q.answers.map(a => `${escapeHtml(a.emoji)} ${escapeHtml(a.text)}`).join('<br>')}</small></span></li>`).join('');
+    } else if (rating) {
         $('criteria-count').textContent = def.criteria.length;
         $('scale-hint').textContent = template.scaleHint || '';
         $('criteria-preview').innerHTML = def.criteria.map(c => `
@@ -188,7 +285,7 @@ function fillForm(data) {
     $('poll-title').value = data.title || '';
     optionList.innerHTML = '';
     (data.options || []).forEach(o => addOptionRow(o.name, o.detail));
-    if (!isRating()) while (optionList.children.length < 2) addOptionRow();
+    if (template.kind === 'choice') while (optionList.children.length < 2) addOptionRow();
     renderTemplateUi(editDefinition || definitionOf(template));
     updateOptionCount();
 }
@@ -236,7 +333,8 @@ function chooseTemplate(id) {
 
 function renderTemplateCards() {
     $('template-list').innerHTML = TEMPLATES.map(t => {
-        const n = t.kind === 'rating' ? `${t.criteria.length} Kriterien · 1–4` : 'Eine Stimme pro Person';
+        const n = t.kind === 'rating' ? `${t.criteria.length} Kriterien · 1–4`
+            : t.kind === 'survey' ? `Umfrage · ${t.questions.length} Fragen` : 'Eine Stimme pro Person';
         return `
         <button type="button" class="quiz-card template-card" role="radio" data-id="${t.id}" aria-checked="false">
             <div class="quiz-card-icon">${SQ.icon(t.icon)}</div>
@@ -268,7 +366,7 @@ function openSetup(edit) {
         // Laufende Abstimmung: Vorlage über die Art/den Titel wiederfinden, Kriterien vom Server
         template = TEMPLATES.find(t => t.kind === current.kind && t.title === current.title)
             || TEMPLATES.find(t => t.kind === current.kind) || TEMPLATES[0];
-        editDefinition = { kind: current.kind, criteria: current.criteria || [], texts: current.texts || [] };
+        editDefinition = { kind: current.kind, criteria: current.criteria || [], texts: current.texts || [], questions: current.questions || [] };
         fillForm(current);
     } else {
         editDefinition = null;
@@ -300,7 +398,7 @@ $('setup-form').addEventListener('submit', (e) => {
     const data = readForm();
     data.options = data.options.filter(o => o.name);
     if (!data.title) { showSetupError('Bitte gib der Abstimmung einen Titel.'); $('poll-title').focus(); return; }
-    if (data.kind !== 'rating' && data.options.length < 2) { showSetupError('Es braucht mindestens zwei Optionen.'); return; }
+    if (data.kind === 'choice' && data.options.length < 2) { showSetupError('Es braucht mindestens zwei Optionen.'); return; }
     const names = data.options.map(o => o.name.toLowerCase());
     const dup = names.find((n, i) => names.indexOf(n) !== i);
     if (dup) { showSetupError(`„${data.options[names.indexOf(dup)].name}“ steht doppelt in der Liste.`); return; }
@@ -339,10 +437,13 @@ $('close-btn').addEventListener('click', async () => {
     if (!current) return;
     const missing = current.voters.length - current.votes_cast;
     const rating = current.kind === 'rating';
+    const survey = current.kind === 'survey';
     const started = current.voters.filter(v => v.started || v.voted).length;
-    if (started === 0 && !await SQ.confirm(`Es hat noch niemand ${rating ? 'bewertet' : 'abgestimmt'}. Trotzdem beenden?`, 'Trotzdem beenden')) return;
+    if (started === 0 && !await SQ.confirm(`Es hat noch niemand ${rating ? 'bewertet' : survey ? 'geantwortet' : 'abgestimmt'}. Trotzdem beenden?`, 'Trotzdem beenden')) return;
     if (started > 0 && missing > 0 &&
-        !await SQ.confirm(rating
+        !await SQ.confirm(survey
+            ? `${missing} ${missing === 1 ? 'Person ist' : 'Personen sind'} noch nicht mit allen Fragen fertig. Trotzdem beenden?`
+            : rating
             ? `${missing} ${missing === 1 ? 'Person ist' : 'Personen sind'} noch nicht fertig mit Bewerten. Trotzdem beenden?`
             : `${missing} ${missing === 1 ? 'Person hat' : 'Personen haben'} noch nicht abgestimmt. Trotzdem beenden?`, 'Trotzdem beenden')) return;
     socket.emit('close_poll', { code: pollCode });
@@ -361,15 +462,21 @@ function renderLive(p) {
 
     const voters = p.voters.length;
     const rating = p.kind === 'rating';
+    const survey = p.kind === 'survey';
+    const word = KIND_WORD[p.kind] || KIND_WORD.choice;
     $('votes-cast').textContent = p.votes_cast;
-    $('votes-label').textContent = rating ? `von ${voters} fertig bewertet` : `von ${voters} haben abgestimmt`;
+    $('votes-label').textContent = rating ? `von ${voters} fertig bewertet`
+        : survey ? `von ${voters} haben alles beantwortet` : `von ${voters} haben abgestimmt`;
     $('votes-fill').style.width = voters ? `${Math.round(p.votes_cast / voters * 100)}%` : '0';
     $('voter-count').textContent = voters;
 
     // Nur neu zeichnen, was sich geändert hat – sonst flackert bei jedem Update alles
     const showCriteria = rating && p.options.length === 0;
-    $('chips-label').textContent = showCriteria ? 'Bewertet wird' : rating ? 'Bewertet werden' : 'Zur Wahl';
-    const chipsHtml = showCriteria
+    $('chips-label').textContent = survey ? `${p.questions.length} Fragen` : showCriteria ? 'Bewertet wird' : rating ? 'Bewertet werden' : 'Zur Wahl';
+    const chipsHtml = survey
+        ? p.questions.map((q, i) => `
+        <span class="option-chip"><span class="num">${i + 1}</span><span>${escapeHtml(q.question)}</span></span>`).join('')
+        : showCriteria
         ? p.criteria.map(c => `
         <span class="option-chip"><span class="num crit">${SQ.critIcon(c.icon)}</span><span>${escapeHtml(c.name)}</span></span>`).join('')
         : p.options.map((o, i) => `
@@ -389,13 +496,15 @@ function renderLive(p) {
     $('open-btn').hidden = isOpen;
     $('close-btn').hidden = !isOpen;
     $('edit-btn').hidden = isOpen;
-    $('open-btn').innerHTML = `${rating ? 'Bewertung' : 'Abstimmung'} starten${SQ.icon('play')}`;
-    $('close-btn').innerHTML = `${rating ? 'Bewertung' : 'Abstimmung'} beenden${SQ.icon('trophy')}`;
+    $('open-btn').innerHTML = `${word} starten${SQ.icon('play')}`;
+    $('close-btn').innerHTML = `${word} beenden${SQ.icon('trophy')}`;
     $('footer-hint').textContent = isOpen
-        ? (rating
+        ? (survey
+            ? 'Die Antworten bleiben bis zum Schluss geheim – du siehst nur, wer schon fertig ist.'
+            : rating
             ? 'Die Punkte bleiben bis zum Schluss geheim – du siehst nur, wer schon fertig ist.'
             : 'Die Stimmen bleiben bis zum Schluss geheim – du siehst nur, wer schon abgestimmt hat.')
-        : `Anmelden geht schon. ${rating ? 'Bewertet' : 'Abgestimmt'} wird, sobald du startest.`;
+        : `Anmelden geht schon. ${rating ? 'Bewertet' : survey ? 'Geantwortet' : 'Abgestimmt'} wird, sobald du startest.`;
 }
 
 // ---------- Ergebnis ----------
@@ -413,10 +522,12 @@ function renderResult(p) {
     if (key === shownResultKey && screens.result.classList.contains('active')) return;
     shownResultKey = key;
     $('result-title').innerHTML = escapeHtml(p.title);
-    if (r.kind === 'rating') renderRatingResult(p, r);
+    $('ranking-card').hidden = r.kind === 'survey';
+    if (r.kind === 'survey') renderSurveyResult(p, r);
+    else if (r.kind === 'rating') renderRatingResult(p, r);
     else renderChoiceResult(p, r);
     requestAnimationFrame(() => requestAnimationFrame(() => {
-        document.querySelectorAll('#ranking .bar div').forEach(d => { d.style.width = `${d.dataset.w}%`; });
+        document.querySelectorAll('#result-screen .bar div').forEach(d => { d.style.width = `${d.dataset.w}%`; });
     }));
     showScreen('result');
 }
@@ -449,6 +560,49 @@ function renderChoiceResult(p, r) {
         </li>`;
     }).join('');
     $('answers').innerHTML = '';
+}
+
+// Umfrage: oben die meistgewählte Antwort der ersten Frage (z. B. die Rolle im Team),
+// darunter jede Frage mit allen Antworten
+function renderSurveyResult(p, r) {
+    const people = `${r.total_votes} ${r.total_votes === 1 ? 'Person' : 'Personen'}`;
+    const first = r.questions[0];
+    const q0 = p.questions[0];
+    $('result-kicker').textContent = r.total_votes === 0 ? 'Keine Antworten abgegeben'
+        : first && first.winners.length > 1 ? 'Gleichstand – so ist unser Team' : 'So ist unser Team';
+    $('winner-row').innerHTML = r.total_votes === 0 || !first ? '' : first.winners.map(i => {
+        // „Rolle – Erklärung“: Rolle groß, Erklärung klein darunter
+        const [name, ...rest] = q0.answers[i].text.split(' – ');
+        return `
+        <div class="winner-card">
+            <div class="crown survey-emoji">${escapeHtml(q0.answers[i].emoji) || SQ.icon('crown')}</div>
+            <div class="name survey-name">${escapeHtml(name)}</div>
+            ${rest.length ? `<div class="detail">${escapeHtml(rest.join(' – '))}</div>` : ''}
+            <div class="votes">${first.counts[i]} von ${first.total}</div>
+        </div>`;
+    }).join('');
+    $('answers').innerHTML = p.questions.map((q, k) => {
+        const res = r.questions[k] || { counts: [], total: 0, winners: [] };
+        const max = Math.max(1, ...res.counts);
+        const order = q.answers.map((a, i) => i).sort((a, b) => (res.counts[b] || 0) - (res.counts[a] || 0) || a - b);
+        return `
+        <div class="ranking-card survey-card">
+            <div class="card-title"><span class="q-num">${k + 1}</span>${escapeHtml(q.question)} <small>${res.total} ${res.total === 1 ? 'Antwort' : 'Antworten'}</small></div>
+            <span class="lime-line"></span>
+            <ol class="ranking">${order.map((i, pos) => {
+                const n = res.counts[i] || 0;
+                const pct = res.total ? Math.round(n / res.total * 100) : 0;
+                return `
+                <li class="rank-row${res.winners.includes(i) ? ' win' : ''}" style="animation-delay:${(k * 0.1 + pos * 0.05).toFixed(2)}s">
+                    <span class="place emoji">${escapeHtml(q.answers[i].emoji)}</span>
+                    <span class="who">${escapeHtml(q.answers[i].text)}</span>
+                    <span class="bar"><div data-w="${n / max * 100}"></div></span>
+                    <span class="count">${n}<small>${pct}%</small></span>
+                </li>`;
+            }).join('')}</ol>
+        </div>`;
+    }).join('');
+    $('total-votes').textContent = people;
 }
 
 function renderRatingResult(p, r) {
@@ -541,7 +695,8 @@ function reveal(p) {
     clearInterval(revealTimer);
     let n = 3;
     $('reveal-number').textContent = n;
-    $('reveal-head').textContent = p.kind === 'rating' && p.options.length === 0 ? 'Und das Ergebnis …' : 'Und gewonnen hat …';
+    $('reveal-head').textContent = p.kind === 'survey' ? 'Und so ist unser Team …'
+        : p.kind === 'rating' && p.options.length === 0 ? 'Und das Ergebnis …' : 'Und gewonnen hat …';
     showScreen('reveal');
     soundManager.playCountdownTick?.().catch(() => {});
     revealTimer = setInterval(() => {
