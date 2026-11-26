@@ -103,11 +103,6 @@ const TEMPLATES = [
             { icon: 'sparkles', name: 'Wow-Faktor', low: 'nett', high: 'das gehört eingerahmt' }
         ],
         texts: [{ question: 'Welches Bild gehört auf unsere Smart-Solutions-Weihnachtskarte 2026?', per_entry: false }]
-    },
-    {
-        id: 'lebkuchen', icon: 'house', label: 'Lebkuchenhaus', kind: 'choice',
-        title: 'Das schönste Lebkuchenhaus', entryWord: 'Haus', entries: 6,
-        scaleHint: ''
     }
 ];
 
